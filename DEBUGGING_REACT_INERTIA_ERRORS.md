@@ -84,7 +84,43 @@ createInertiaApp({
     });
 ```
 
-#### E. Page Component Resolution Failing
+#### E. JSON Data HTML-Encoded in data-page Attribute ⭐ **MOST COMMON**
+The blade file uses `{{ json_encode($page) }}` which escapes HTML entities, breaking JSON parsing.
+
+**Problem Code:**
+```blade
+<!-- This HTML-encodes the JSON, converting " to &quot; -->
+<div id="app" data-page="{{ json_encode($page) }}"></div>
+
+<!-- Results in invalid JSON: -->
+<!-- data-page="{&quot;component&quot;:&quot;NovaHome&quot;...}" -->
+```
+
+**Error Result:**
+```
+TypeError: Cannot read properties of null (reading 'component')
+```
+Inertia can't parse the malformed JSON, so page data is null.
+
+**Fix:**
+```blade
+<!-- Use unescaped output for raw JSON -->
+<div id="app" data-page="{!! json_encode($page) !!}"></div>
+
+<!-- Results in valid JSON: -->
+<!-- data-page="{"component":"NovaHome"...}" -->
+```
+
+**Verification:**
+```bash
+# Check in browser console (F12)
+console.log(document.getElementById('app').getAttribute('data-page'))
+
+# Should show: {"component":"NovaHome","props":{...}}
+# NOT: {&quot;component&quot;:&quot;NovaHome&quot;...}
+```
+
+#### F. Page Component Resolution Failing
 The `resolvePageComponent` might not find the component file due to glob path mismatch.
 
 **Problem Code:**

@@ -6,14 +6,39 @@ Fast reference for common issues and their fixes.
 
 ## ⚡ 30-Second Fixes
 
-### "Cannot read properties of null (reading 'component')"
-1. **Rebuild**: `npm run build`
-2. **Check**: Visit browser console (F12 → Console), paste:
-   ```javascript
-   console.log(document.getElementById('app')?.getAttribute('data-page'));
-   ```
-3. **If null**: Your blade file is broken or missing
-4. **If has data**: Check Laravel logs: `tail -f storage/logs/laravel.log`
+### "Cannot read properties of null (reading 'component')" ⭐ MOST COMMON
+
+**THE FIX** (1 change, 30 seconds):
+```bash
+# Edit: resources/views/app.blade.php
+# Change line 15 from:
+#   <div id="app" data-page="{{ json_encode($page) }}"></div>
+# To:
+#   <div id="app" data-page="{!! json_encode($page) !!}"></div>
+
+# Key: {{ }} = HTML-escape (breaks JSON)
+#      {!! !!} = raw output (correct for JSON)
+```
+
+**Why this fixes it:**
+- Blade's `{{ }}` converts `"` to `&quot;`, breaking JSON
+- Inertia can't parse broken JSON, so page data is null
+- Using `{!! !!}` outputs raw JSON that Inertia can parse
+
+**Verify it's fixed:**
+```javascript
+// In browser console (F12 → Console)
+var data = document.getElementById('app').getAttribute('data-page');
+JSON.parse(data);  // Should parse without error
+```
+
+**Detailed diagnosis if above doesn't work:**
+1. Check: `console.log(document.getElementById('app')?.getAttribute('data-page'));`
+2. If you see `&quot;` → Use the fix above
+3. If you see valid JSON → Check Laravel logs: `tail -f storage/logs/laravel.log`
+4. If `null` → Your blade file is broken or missing
+
+---
 
 ### "View [app] not found"
 1. **Create file**: `touch resources/views/app.blade.php`
