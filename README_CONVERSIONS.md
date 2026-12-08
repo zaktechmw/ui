@@ -17,14 +17,23 @@ Complete 10-step guide with:
 - Automation scripts for scaling
 - **Use this as your template for future projects**
 
-### 2. **BLADE_TO_REACT_COMPLETE.md**
+### 2. **DEBUGGING_REACT_INERTIA_ERRORS.md** ⭐ WHEN THINGS BREAK
+Comprehensive debugging guide covering:
+- Common React + Inertia.js errors with root causes
+- Systematic debugging workflow
+- Prevention strategies for future conversions
+- 8 major error categories with solutions
+- Sample code for each issue
+- **Use this when encountering "Cannot read properties of null" or similar errors**
+
+### 3. **BLADE_TO_REACT_COMPLETE.md**
 Comprehensive completion status showing:
 - 100% conversion metrics (265 Blade → 170 React components)
 - All 29 controllers updated
 - All 290 routes working
 - Production readiness checklist
 
-### 3. **scripts/deploy-and-convert.mjs**
+### 4. **scripts/deploy-and-convert.mjs**
 Automated deployment pipeline that:
 - Checks environment (Node, npm, PHP, git)
 - Detects existing installations (skips redundant installs)
@@ -32,14 +41,14 @@ Automated deployment pipeline that:
 - Builds and verifies
 - Generates comprehensive reports
 
-### 4. **QUICK_REFERENCE.md**
+### 5. **QUICK_REFERENCE.md**
 Quick lookup for:
 - Common patterns
 - Code snippets
 - Troubleshooting
 - Key file locations
 
-### 5. **EXECUTION_SUMMARY.md** & **ROUTER_CONTROLLER_UPDATE_SUMMARY.md**
+### 6. **EXECUTION_SUMMARY.md** & **ROUTER_CONTROLLER_UPDATE_SUMMARY.md**
 Detailed walkthroughs of:
 - Routing changes
 - Controller updates
