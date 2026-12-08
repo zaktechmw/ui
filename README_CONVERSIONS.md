@@ -26,14 +26,24 @@ Comprehensive debugging guide covering:
 - Sample code for each issue
 - **Use this when encountering "Cannot read properties of null" or similar errors**
 
-### 3. **BLADE_TO_REACT_COMPLETE.md**
+### 3. **QUICK_TROUBLESHOOTING.md** ⚡ FAST FIXES
+30-60 second fixes for common issues:
+- "Cannot read properties of null" quick diagnosis
+- "View [app] not found" instant fix
+- Module not found solutions
+- Diagnostic commands and verification checklist
+- Full reset procedure
+- Pro tips for faster troubleshooting
+- **Use this when you need a fix RIGHT NOW**
+
+### 4. **BLADE_TO_REACT_COMPLETE.md**
 Comprehensive completion status showing:
 - 100% conversion metrics (265 Blade → 170 React components)
 - All 29 controllers updated
 - All 290 routes working
 - Production readiness checklist
 
-### 4. **scripts/deploy-and-convert.mjs**
+### 5. **scripts/deploy-and-convert.mjs**
 Automated deployment pipeline that:
 - Checks environment (Node, npm, PHP, git)
 - Detects existing installations (skips redundant installs)
@@ -41,14 +51,14 @@ Automated deployment pipeline that:
 - Builds and verifies
 - Generates comprehensive reports
 
-### 5. **QUICK_REFERENCE.md**
+### 6. **QUICK_REFERENCE.md**
 Quick lookup for:
 - Common patterns
 - Code snippets
 - Troubleshooting
 - Key file locations
 
-### 6. **EXECUTION_SUMMARY.md** & **ROUTER_CONTROLLER_UPDATE_SUMMARY.md**
+### 7. **EXECUTION_SUMMARY.md** & **ROUTER_CONTROLLER_UPDATE_SUMMARY.md**
 Detailed walkthroughs of:
 - Routing changes
 - Controller updates
