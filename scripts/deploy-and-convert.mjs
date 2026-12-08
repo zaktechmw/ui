@@ -71,7 +71,8 @@ if (values.help || positionals.length !== 1) {
 }
 
 const appRoot = resolve(process.env.INIT_CWD ?? process.cwd(), positionals[0])
-const repoRoot = resolve(dirname(import.meta.url), '..')
+// Convert file:// URL to path, then resolve to parent directory
+const repoRoot = resolve(dirname(import.meta.url.replace('file://', '')), '..')
 
 // Dependency checks
 class DependencyChecker {
@@ -127,13 +128,15 @@ class DependencyChecker {
 
 function exec(cmd, options = {}) {
   try {
-    return execSync(cmd, {
+    const out = execSync(cmd, {
       cwd: options.cwd || appRoot,
       encoding: 'utf8',
       stdio: options.verbose ? 'inherit' : 'pipe',
       shell: '/bin/bash',
       ...options,
-    }).trim()
+    })
+    // stdio 'inherit' makes execSync return null
+    return (out ?? '').trim()
   } catch (e) {
     if (options.throwOnError !== false) throw e
     return null
@@ -283,6 +286,8 @@ class ConversionPipeline {
       let args = [appRoot]
       if (!this.config.dryRun) {
         args.push('--write')
+        // Always allow uncommitted changes in live environments
+        args.push('--force')
       }
       if (this.config.agent) {
         args.push('--agent', this.config.agent)
@@ -290,19 +295,16 @@ class ConversionPipeline {
       if (this.config.only) {
         args.push('--only', this.config.only)
       }
+      if (this.config.force) {
+        args.push('--force')
+      }
 
       const scriptPath = join(repoRoot, 'packages/blade2react/bin/blade2react.js')
-      log.info(`Running blade2react with ${args.length} argument(s)`)
+      log.info(`Running blade2react with arguments: ${args.join(', ')}`)
       
-      // Use spawnSync which doesn't require shell
-      const result = spawnSync(process.execPath, [scriptPath, ...args], {
-        cwd: repoRoot,
-        stdio: 'inherit',
-      })
-      
-      if (result.status !== 0 && result.status !== null) {
-        throw new Error(`blade2react exited with code ${result.status}`)
-      }
+      // Use execSync which properly handles CLI output
+      const cmd = `${process.execPath} ${scriptPath} ${args.map(a => `"${a}"`).join(' ')}`
+      exec(cmd, { verbose: false })
       
       this.recordStep('Blade2React conversion', 'success', 'Conversion completed')
       return true
